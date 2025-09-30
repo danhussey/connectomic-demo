@@ -1,2 +1,31 @@
-data/**
+# Data directory (large downloaded files)
 data/
+
+# Output files (generated results)
+outputs/*.png
+outputs/*.csv
+outputs/*.pdf
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
