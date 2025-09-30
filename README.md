@@ -62,8 +62,19 @@ This will:
 
 ### Run Ablation Study
 
+**Option 1: View Pre-Generated Results (Recommended)**
+```bash
+open outputs/ablation_study.html
+```
+
+**Option 2: Run Interactive Notebook**
 ```bash
 uv run jupyter notebook notebooks/ablation_study.ipynb
+```
+
+**Option 3: Re-export Notebook**
+```bash
+uv run python scripts/export_notebook.py
 ```
 
 This notebook analyzes:
@@ -150,6 +161,21 @@ If you use ABIDE data, please cite:
 ## License
 
 This project is for research and educational purposes. ABIDE data usage follows their terms of use.
+
+## Web Viewing Options
+
+The ablation study notebook with full outputs is available in multiple formats:
+
+- **HTML**: `outputs/ablation_study.html` - Self-contained web page
+- **Markdown**: `outputs/ablation_study.md` - GitHub-friendly format
+- **Jupyter Notebook**: `notebooks/ablation_study.ipynb` - Interactive format
+
+### Hosting Options
+
+1. **GitHub Pages**: Enable GitHub Pages on the `docs/` folder
+2. **nbviewer**: Upload notebook to [nbviewer.org](https://nbviewer.org/)
+3. **Google Colab**: Share notebook via Colab
+4. **Local viewing**: Open HTML file in any browser
 
 ## Acknowledgments
 

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABIDE Autism Connectome Classification</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .metric {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin: 0.5rem 0;
+        }
+
+        .metric-label {
+            font-size: 0.9rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            margin: 0.5rem;
+            transition: background 0.3s;
+        }
+
+        .button:hover {
+            background: #5568d3;
+        }
+
+        .button-secondary {
+            background: #764ba2;
+        }
+
+        .button-secondary:hover {
+            background: #5e3a81;
+        }
+
+        ul {
+            list-style-position: inside;
+            margin: 1rem 0;
+        }
+
+        li {
+            margin: 0.5rem 0;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature {
+            padding: 1rem;
+            border-left: 3px solid #667eea;
+            background: #f8f9fa;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .top-connections {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+        }
+
+        .connection-item {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .connection-item:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ABIDE Autism Connectome Classification</h1>
+        <p>Machine learning analysis of brain functional connectivity patterns in autism spectrum disorder</p>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2>🧠 Project Overview</h2>
+            <p>This project uses machine learning to classify autism vs. control subjects based on brain functional connectivity patterns from the ABIDE (Autism Brain Imaging Data Exchange) dataset. Using the AAL (Automated Anatomical Labeling) atlas with 116 anatomically named brain regions, we achieve interpretable results through SHAP analysis.</p>
+
+            <div class="features">
+                <div class="feature">
+                    <strong>Real Clinical Data</strong><br>
+                    ABIDE dataset with 569 subjects from 17 international imaging sites
+                </div>
+                <div class="feature">
+                    <strong>Interpretable ML</strong><br>
+                    XGBoost classifier with SHAP analysis for feature importance
+                </div>
+                <div class="feature">
+                    <strong>Anatomical Labels</strong><br>
+                    116 named brain regions for clinical interpretation
+                </div>
+                <div class="feature">
+                    <strong>Comprehensive Analysis</strong><br>
+                    Cross-site generalization and learning curve studies
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📊 Key Results</h2>
+            <div class="results-grid">
+                <div class="metric">
+                    <div class="metric-label">Accuracy</div>
+                    <div class="metric-value">71.9%</div>
+                    <p>Classification accuracy on 569 subjects</p>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">ROC-AUC</div>
+                    <div class="metric-value">0.772</div>
+                    <p>Area under the ROC curve</p>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Dataset Size</div>
+                    <div class="metric-value">569</div>
+                    <p>403 autism / 166 control</p>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Features</div>
+                    <div class="metric-value">6,670</div>
+                    <p>Brain region connections</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🔗 Top Brain Connections</h2>
+            <p>Most discriminative connections for autism classification (SHAP importance):</p>
+            <div class="top-connections">
+                <div class="connection-item">
+                    <strong>1. Cingulum_Post_L ↔ Temporal_Pole_Sup_L</strong> (0.160)
+                </div>
+                <div class="connection-item">
+                    <strong>2. Amygdala_R ↔ Cerebellum_Crus2_L</strong> (0.131)
+                </div>
+                <div class="connection-item">
+                    <strong>3. ParaHippocampal_R ↔ Cuneus_R</strong> (0.117)
+                </div>
+                <div class="connection-item">
+                    <strong>4. ParaHippocampal_L ↔ Angular_L</strong> (0.116)
+                </div>
+                <div class="connection-item">
+                    <strong>5. Frontal_Mid_Orb_L ↔ Cingulum_Post_L</strong> (0.109)
+                </div>
+            </div>
+            <p style="margin-top: 1rem;"><em>Strong signal from limbic system connections (parahippocampal, amygdala, cingulate) - regions known to be affected in autism.</em></p>
+        </div>
+
+        <div class="card">
+            <h2>📓 Interactive Analysis</h2>
+            <p>Explore the complete ablation study with cross-site generalization analysis and learning curves:</p>
+            <div style="margin: 1.5rem 0;">
+                <a href="../outputs/ablation_study.html" class="button">View Full Analysis (HTML)</a>
+                <a href="https://github.com/yourusername/connectomic-demo/blob/main/notebooks/ablation_study.ipynb" class="button button-secondary">View on GitHub</a>
+            </div>
+            <p><strong>Analysis includes:</strong></p>
+            <ul>
+                <li>Site distribution across ABIDE dataset</li>
+                <li>Within-site vs cross-site performance comparison</li>
+                <li>Leave-one-site-out (LOSO) cross-validation</li>
+                <li>Learning curves showing accuracy vs training set size</li>
+                <li>Statistical analysis of generalization</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>🚀 Get Started</h2>
+            <p><strong>Clone the repository:</strong></p>
+            <code>git clone https://github.com/yourusername/connectomic-demo.git</code>
+
+            <p style="margin-top: 1rem;"><strong>Install dependencies:</strong></p>
+            <code>uv pip install -r requirements.txt</code>
+
+            <p style="margin-top: 1rem;"><strong>Run the analysis:</strong></p>
+            <code>uv run python scripts/connectome_classification_demo.py</code>
+
+            <div style="margin: 1.5rem 0;">
+                <a href="https://github.com/yourusername/connectomic-demo" class="button">View on GitHub</a>
+                <a href="https://github.com/yourusername/connectomic-demo/blob/main/README.md" class="button button-secondary">Read Documentation</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📚 Citation</h2>
+            <p>If you use ABIDE data, please cite:</p>
+            <blockquote style="border-left: 3px solid #667eea; padding-left: 1rem; margin: 1rem 0; font-style: italic;">
+                Di Martino, A., Yan, C. G., Li, Q., et al. (2014). The autism brain imaging data exchange: towards a large-scale evaluation of the intrinsic brain architecture in autism. Molecular psychiatry, 19(6), 659-667.
+            </blockquote>
+        </div>
+    </div>
+
+    <footer>
+        <p>ABIDE Autism Connectome Classification | Research & Educational Project</p>
+        <p>Data: ABIDE Consortium | Analysis: XGBoost + SHAP | Visualization: Matplotlib + Seaborn</p>
+    </footer>
+</body>
+</html>

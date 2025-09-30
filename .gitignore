@@ -1,10 +1,13 @@
 # Data directory (large downloaded files)
 data/
 
-# Output files (generated results)
+# Output files (generated results - keep HTML/MD for GitHub Pages)
 outputs/*.png
 outputs/*.csv
 outputs/*.pdf
+# Keep HTML and Markdown exports for web hosting
+!outputs/*.html
+!outputs/*.md
 
 # Python cache
 __pycache__/
