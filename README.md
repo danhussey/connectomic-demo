@@ -19,7 +19,6 @@ End-to-end pipeline for classifying autism spectrum disorder (ASD) vs. typically
 - [Dataset](#dataset)
 - [Model & Interpretability](#model--interpretability)
 - [Key Outputs](#key-outputs)
-- [GitHub Pages](#github-pages)
 - [License](#license)
 - [Citation](#citation)
 
@@ -87,7 +86,7 @@ connectomic-demo/
 │   ├── *.png              # Visualization plots
 │   └── *.csv              # Result tables
 ├── docs/
-│   └── index.html         # Static report or GitHub Pages target
+│   └── index.html         # Static report for sharing
 ├── data/                  # Downloaded ABIDE data (gitignored)
 ├── requirements.txt
 └── README.md
@@ -123,15 +122,10 @@ connectomic-demo/
 - **Interpretability:** SHAP TreeExplainer for global (mean absolute) feature importance and per-sample explanations
 
 ## Key Outputs
-- `docs/assets/shap_summary_plot.png` – SHAP feature importance overview (mirrored for GitHub Pages)
+- `docs/assets/shap_summary_plot.png` – SHAP feature importance overview (mirrored under `docs/assets`)
 - `docs/assets/within_vs_cross_site.png` – Cross-site vs. within-site comparison figure
 - `outputs/top_connections.csv` – Detailed ranking of discriminative connections (generated locally)
 - `outputs/ablation_study.html` – Cross-site analysis report with full context
-
-## GitHub Pages
-- Static assets for web publishing live in `docs/`; enable GitHub Pages on the `main` branch and point it to that folder.
-- `docs/index.html` mirrors the ablation report and can embed the figures in `docs/assets/`.
-- Update the assets after rerunning experiments so the hosted page reflects the latest visuals.
 
 ## License
 Licensed under the MIT License. See `LICENSE` for full terms.
