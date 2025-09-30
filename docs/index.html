@@ -213,6 +213,10 @@
                     <p>Brain region connections</p>
                 </div>
             </div>
+            <div style="display:flex; flex-wrap:wrap; gap:1.5rem; margin-top:1.5rem;">
+                <img src="assets/shap_summary_plot.png" alt="SHAP summary plot" style="flex:1 1 320px; max-width:48%; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+                <img src="assets/within_vs_cross_site.png" alt="Cross-site vs. within-site accuracy" style="flex:1 1 320px; max-width:48%; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+            </div>
         </div>
 
         <div class="card">
@@ -242,8 +246,8 @@
             <h2>📓 Interactive Analysis</h2>
             <p>Explore the complete ablation study with cross-site generalization analysis and learning curves:</p>
             <div style="margin: 1.5rem 0;">
-                <a href="../outputs/ablation_study.html" class="button">View Full Analysis (HTML)</a>
-                <a href="https://github.com/yourusername/connectomic-demo/blob/main/notebooks/ablation_study.ipynb" class="button button-secondary">View on GitHub</a>
+                <a href="ablation_study.html" class="button">View Full Analysis (HTML)</a>
+                <a href="https://github.com/danielhussey/connectomic-demo/blob/main/notebooks/ablation_study.ipynb" class="button button-secondary">View on GitHub</a>
             </div>
             <p><strong>Analysis includes:</strong></p>
             <ul>
@@ -258,7 +262,7 @@
         <div class="card">
             <h2>🚀 Get Started</h2>
             <p><strong>Clone the repository:</strong></p>
-            <code>git clone https://github.com/yourusername/connectomic-demo.git</code>
+            <code>git clone https://github.com/danielhussey/connectomic-demo.git</code>
 
             <p style="margin-top: 1rem;"><strong>Install dependencies:</strong></p>
             <code>uv pip install -r requirements.txt</code>
@@ -267,9 +271,13 @@
             <code>uv run python scripts/connectome_classification_demo.py</code>
 
             <div style="margin: 1.5rem 0;">
-                <a href="https://github.com/yourusername/connectomic-demo" class="button">View on GitHub</a>
-                <a href="https://github.com/yourusername/connectomic-demo/blob/main/README.md" class="button button-secondary">Read Documentation</a>
+                <a href="https://github.com/danielhussey/connectomic-demo" class="button">View on GitHub</a>
+                <a href="https://github.com/danielhussey/connectomic-demo/blob/main/README.md" class="button button-secondary">Read Documentation</a>
             </div>
+
+        <div class="card">
+            <h2>⚖️ License</h2>
+            <p>This project is released under the <strong>MIT License</strong>. You are free to use, modify, and distribute the code with attribution. See the <a href="../LICENSE">LICENSE</a> file for full terms.</p>
         </div>
 
         <div class="card">

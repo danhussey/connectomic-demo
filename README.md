@@ -1,31 +1,36 @@
 # ABIDE Autism Connectome Classification
 
-Machine learning pipeline for classifying autism vs. control subjects using brain functional connectivity patterns from the ABIDE (Autism Brain Imaging Data Exchange) dataset.
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Model: XGBoost](https://img.shields.io/badge/model-XGBoost-orange.svg) ![Data: ABIDE](https://img.shields.io/badge/data-ABIDE-9cf.svg)
 
-## Features
+End-to-end pipeline for classifying autism spectrum disorder (ASD) vs. typically developing controls using functional connectivity features derived from the ABIDE (Autism Brain Imaging Data Exchange) dataset.
 
-- **Real Clinical Data**: Uses ABIDE dataset with AAL (Automated Anatomical Labeling) atlas providing 116 anatomically named brain regions
-- **Interpretable Results**: SHAP analysis identifies which brain connections are most important for classification
-- **Comprehensive Ablation Studies**: Cross-site generalization analysis and learning curves
-- **Reproducible**: Fixed random seeds and documented hyperparameters
+## Highlights
+- Real rs-fMRI connectivity matrices built from 116 anatomical regions via the AAL atlas
+- Transparent model behavior with SHAP-based feature attribution and ranked brain connections
+- Reproducible experiments with fixed seeds, documented hyperparameters, and scripted workflows
+- Cross-site analysis to understand generalization across 17 international imaging centers
 
-## Repository Structure
+## Table of Contents
+- [Highlights](#highlights)
+- [Getting Started](#getting-started)
+- [Project Structure](#project-structure)
+- [Running the Experiments](#running-the-experiments)
+- [Results](#results)
+- [Dataset](#dataset)
+- [Model & Interpretability](#model--interpretability)
+- [Key Outputs](#key-outputs)
+- [GitHub Pages](#github-pages)
+- [License](#license)
+- [Citation](#citation)
 
-```
-connectomic-demo/
-├── scripts/              # Standalone Python scripts
-│   └── connectome_classification_demo.py
-├── notebooks/            # Jupyter notebooks for analysis
-│   └── ablation_study.ipynb
-├── outputs/              # Generated results (excluded from git)
-│   ├── *.png            # Visualization plots
-│   └── *.csv            # Result tables
-├── data/                 # Downloaded ABIDE data (excluded from git)
-├── requirements.txt      # Python dependencies
-└── README.md
-```
+## Getting Started
 
-## Installation
+### Prerequisites
+- Python 3.10+
+- [`uv`](https://github.com/astral-sh/uv) (recommended) or `pip`
+- macOS, Linux, or Windows Subsystem for Linux (tested on macOS)
+
+### Installation
 
 Using `uv` (recommended):
 ```bash
@@ -34,151 +39,104 @@ source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 uv pip install -r requirements.txt
 ```
 
-Or using pip:
+Using `pip`:
 ```bash
+python -m venv .venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## Quick Start
+## Running the Experiments
 
-### Run Main Classification Demo
-
+### Main Classification Demo
 ```bash
 uv run python scripts/connectome_classification_demo.py
 ```
+This command will:
+1. Download the ABIDE dataset with pre-computed AAL ROI time series (~150 MB)
+2. Build correlation-based functional connectivity matrices
+3. Train an XGBoost classifier with randomized hyperparameter search
+4. Evaluate accuracy and ROC-AUC
+5. Generate SHAP analyses for interpretability
 
-This will:
-1. Download ABIDE dataset with pre-computed AAL ROI time series (~150MB)
-2. Compute functional connectivity matrices (correlation)
-3. Train XGBoost classifier with hyperparameter tuning
-4. Evaluate performance (accuracy, ROC-AUC)
-5. Generate SHAP analysis for interpretability
+### Ablation Study Workflow
+- **View pre-generated report (recommended):**
+  ```bash
+  open outputs/ablation_study.html  # use `xdg-open` on Linux or open the file directly in Explorer on Windows
+  ```
+- **Run the notebook interactively:**
+  ```bash
+  uv run jupyter notebook notebooks/ablation_study.ipynb
+  ```
+- **Re-export the notebook to HTML:**
+  ```bash
+  uv run python scripts/export_notebook.py
+  ```
+  (For automation, see `scripts/execute_and_export_notebook.py`.)
 
-**Outputs:**
-- `outputs/shap_summary_plot.png` - SHAP feature importance visualization
-- `outputs/shap_importance_bar.png` - Top 30 brain connections ranked
-- `outputs/xgboost_feature_importance.png` - XGBoost intrinsic importance
-- `outputs/top_connections.csv` - Detailed connection rankings
-
-### Run Ablation Study
-
-**Option 1: View Pre-Generated Results (Recommended)**
-```bash
-open outputs/ablation_study.html
+## Project Structure
 ```
-
-**Option 2: Run Interactive Notebook**
-```bash
-uv run jupyter notebook notebooks/ablation_study.ipynb
+connectomic-demo/
+├── scripts/
+│   ├── connectome_classification_demo.py
+│   ├── execute_and_export_notebook.py
+│   └── export_notebook.py
+├── notebooks/
+│   └── ablation_study.ipynb
+├── outputs/               # Derived figures/tables (gitignored)
+│   ├── *.png              # Visualization plots
+│   └── *.csv              # Result tables
+├── docs/
+│   └── index.html         # Static report or GitHub Pages target
+├── data/                  # Downloaded ABIDE data (gitignored)
+├── requirements.txt
+└── README.md
 ```
-
-**Option 3: Re-export Notebook**
-```bash
-uv run python scripts/export_notebook.py
-```
-
-This notebook analyzes:
-- **Site distribution**: Subjects per imaging site
-- **Within-site performance**: Training on individual sites
-- **Cross-site generalization**: Leave-one-site-out validation
-- **Learning curves**: Accuracy vs. training set size
-- **Statistical analysis**: Comparing within-site vs. multi-site benefits
-
-**Outputs:**
-- `outputs/site_distribution.png`
-- `outputs/within_vs_cross_site.png`
-- `outputs/learning_curve.png`
-- `outputs/within_site_results.csv`
-- `outputs/cross_site_results.csv`
-- `outputs/learning_curve_results.csv`
 
 ## Results
 
-### Classification Performance
+### Classification Performance (569 subjects: 403 ASD, 166 control)
+| Metric   | Score |
+|----------|-------|
+| Accuracy | 71.9% |
+| ROC-AUC  | 0.772 |
 
-**Full Dataset (569 subjects: 403 autism, 166 control)**
-- **Accuracy**: 71.9%
-- **ROC-AUC**: 0.772
+![SHAP summary plot highlighting most informative brain connections](docs/assets/shap_summary_plot.png)
 
-### Top Brain Connections (SHAP Importance)
+### Ablation Study Highlights
+![Cross-site vs within-site performance comparison](docs/assets/within_vs_cross_site.png)
 
-Most discriminative connections for autism classification:
-
-1. **Cingulum_Post_L ↔ Temporal_Pole_Sup_L** (0.160)
-2. **Amygdala_R ↔ Cerebellum_Crus2_L** (0.131)
-3. **ParaHippocampal_R ↔ Cuneus_R** (0.117)
-4. **ParaHippocampal_L ↔ Angular_L** (0.116)
-5. **Frontal_Mid_Orb_L ↔ Cingulum_Post_L** (0.109)
-
-Strong signal from **limbic system** connections (parahippocampal, amygdala, cingulate) - regions known to be affected in autism spectrum disorder.
-
-### Ablation Study Findings
-
-- **Cross-site generalization**: Models generalize reasonably across imaging sites, though within-site performance is typically higher
-- **Learning curves**: Performance plateaus around 50% of data; diminishing returns beyond ~300 samples
-- **Multi-site benefit**: Pooling data from multiple sites improves generalization despite heterogeneity
+- **Cross-site generalization:** Leave-one-site-out validation remains competitive, though within-site training performs slightly stronger.
+- **Learning curves:** Accuracy plateaus once ~50% of the training set is used; marginal gains beyond ~300 samples.
+- **Multi-site benefit:** Pooling multi-site data improves robustness despite scanner/protocol variability.
 
 ## Dataset
+- **ABIDE (Autism Brain Imaging Data Exchange)** spanning 17 international imaging sites
+- Resting-state functional MRI (rs-fMRI) data aligned to the AAL atlas (116 anatomically labeled regions)
+- Connectivity matrices provided up front for faster experimentation
+- Automatically downloaded from https://s3.amazonaws.com/fcp-indi/data/Projects/ABIDE_Initiative/
 
-**ABIDE (Autism Brain Imaging Data Exchange)**
-- 17 international imaging sites
-- Resting-state functional MRI (rs-fMRI)
-- AAL atlas: 116 anatomically labeled brain regions
-- Pre-computed connectivity matrices for efficiency
+## Model & Interpretability
+- **Classifier:** XGBoost with binary autism vs. control objective
+- **Search:** `RandomizedSearchCV` over hyperparameters with stratified 5-fold cross-validation
+- **Feature space:** 6,670 pairwise connectivity features (116 choose 2)
+- **Interpretability:** SHAP TreeExplainer for global (mean absolute) feature importance and per-sample explanations
 
-Data automatically downloaded from: https://s3.amazonaws.com/fcp-indi/data/Projects/ABIDE_Initiative/
+## Key Outputs
+- `docs/assets/shap_summary_plot.png` – SHAP feature importance overview (mirrored for GitHub Pages)
+- `docs/assets/within_vs_cross_site.png` – Cross-site vs. within-site comparison figure
+- `outputs/top_connections.csv` – Detailed ranking of discriminative connections (generated locally)
+- `outputs/ablation_study.html` – Cross-site analysis report with full context
 
-## Model Details
-
-**Classifier**: XGBoost
-- Binary classification (autism vs. control)
-- Hyperparameter tuning via RandomizedSearchCV
-- 5-fold stratified cross-validation
-- Features: 6,670 pairwise brain region connections (116 choose 2)
-
-**Interpretability**: SHAP (SHapley Additive exPlanations)
-- TreeExplainer for fast computation
-- Mean absolute SHAP values for feature importance
-- Individual SHAP value distributions for understanding predictions
-
-## Performance Notes
-
-Typical accuracy for ABIDE autism classification in literature: 60-75%
-
-Autism spectrum disorder is highly heterogeneous:
-- Multiple neurobiological subtypes
-- Variable symptom presentations
-- Multi-site heterogeneity (different scanners, protocols)
-
-The 71.9% accuracy with strong ROC-AUC (0.772) represents solid performance given these challenges.
-
-## Citation
-
-If you use ABIDE data, please cite:
-
-> Di Martino, A., Yan, C. G., Li, Q., et al. (2014). The autism brain imaging data exchange: towards a large-scale evaluation of the intrinsic brain architecture in autism. Molecular psychiatry, 19(6), 659-667.
+## GitHub Pages
+- Static assets for web publishing live in `docs/`; enable GitHub Pages on the `main` branch and point it to that folder.
+- `docs/index.html` mirrors the ablation report and can embed the figures in `docs/assets/`.
+- Update the assets after rerunning experiments so the hosted page reflects the latest visuals.
 
 ## License
+Licensed under the MIT License. See `LICENSE` for full terms.
 
-This project is for research and educational purposes. ABIDE data usage follows their terms of use.
+## Citation
+If you use ABIDE data, please cite:
 
-## Web Viewing Options
-
-The ablation study notebook with full outputs is available in multiple formats:
-
-- **HTML**: `outputs/ablation_study.html` - Self-contained web page
-- **Markdown**: `outputs/ablation_study.md` - GitHub-friendly format
-- **Jupyter Notebook**: `notebooks/ablation_study.ipynb` - Interactive format
-
-### Hosting Options
-
-1. **GitHub Pages**: Enable GitHub Pages on the `docs/` folder
-2. **nbviewer**: Upload notebook to [nbviewer.org](https://nbviewer.org/)
-3. **Google Colab**: Share notebook via Colab
-4. **Local viewing**: Open HTML file in any browser
-
-## Acknowledgments
-
-- ABIDE consortium for open-access neuroimaging data
-- Nilearn developers for neuroimaging tools
-- XGBoost and SHAP libraries for ML and interpretability
+> Di Martino, A., Yan, C. G., Li, Q., et al. (2014). The autism brain imaging data exchange: towards a large-scale evaluation of the intrinsic brain architecture in autism. Molecular Psychiatry, 19(6), 659–667.
