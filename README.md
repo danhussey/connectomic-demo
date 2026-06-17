@@ -1,8 +1,10 @@
 # ABIDE Autism Connectome Classification
 
-![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Model: XGBoost](https://img.shields.io/badge/model-XGBoost-orange.svg) ![Data: ABIDE](https://img.shields.io/badge/data-ABIDE-9cf.svg)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Model: XGBoost](https://img.shields.io/badge/model-XGBoost-orange.svg) ![Data: ABIDE](https://img.shields.io/badge/data-ABIDE-9cf.svg) ![Status: archival demo](https://img.shields.io/badge/status-archival%20demo-lightgrey.svg)
 
-End-to-end pipeline for classifying autism spectrum disorder (ASD) vs. typically developing controls using functional connectivity features derived from the ABIDE (Autism Brain Imaging Data Exchange) dataset.
+Archival classical machine-learning demo for classifying autism spectrum disorder (ASD) vs. typically developing controls using functional connectivity features derived from the ABIDE (Autism Brain Imaging Data Exchange) dataset.
+
+This is included in my portfolio as a clean example of cross-site generalisation and interpretability on noisy biomedical data: real rs-fMRI connectivity features, XGBoost classification, SHAP attribution, and leave-site-aware analysis. It is not positioned above the agent-evaluation or robotics work.
 
 ## Highlights
 - Real rs-fMRI connectivity matrices built from 116 anatomical regions via the AAL atlas
@@ -74,7 +76,7 @@ This command will:
   (For automation, see `scripts/execute_and_export_notebook.py`.)
 
 ## Project Structure
-```
+```text
 connectomic-demo/
 ├── scripts/
 │   ├── connectome_classification_demo.py
@@ -122,10 +124,10 @@ connectomic-demo/
 - **Interpretability:** SHAP TreeExplainer for global (mean absolute) feature importance and per-sample explanations
 
 ## Key Outputs
-- `docs/assets/shap_summary_plot.png` – SHAP feature importance overview (mirrored under `docs/assets`)
-- `docs/assets/within_vs_cross_site.png` – Cross-site vs. within-site comparison figure
-- `outputs/top_connections.csv` – Detailed ranking of discriminative connections (generated locally)
-- `outputs/ablation_study.html` – Cross-site analysis report with full context
+- `docs/assets/shap_summary_plot.png` - SHAP feature importance overview (mirrored under `docs/assets`)
+- `docs/assets/within_vs_cross_site.png` - Cross-site vs. within-site comparison figure
+- `outputs/top_connections.csv` - Detailed ranking of discriminative connections (generated locally)
+- `outputs/ablation_study.html` - Cross-site analysis report with full context
 
 ## License
 Licensed under the MIT License. See `LICENSE` for full terms.
@@ -133,4 +135,4 @@ Licensed under the MIT License. See `LICENSE` for full terms.
 ## Citation
 If you use ABIDE data, please cite:
 
-> Di Martino, A., Yan, C. G., Li, Q., et al. (2014). The autism brain imaging data exchange: towards a large-scale evaluation of the intrinsic brain architecture in autism. Molecular Psychiatry, 19(6), 659–667.
+> Di Martino, A., Yan, C. G., Li, Q., et al. (2014). The autism brain imaging data exchange: towards a large-scale evaluation of the intrinsic brain architecture in autism. Molecular Psychiatry, 19(6), 659-667.
