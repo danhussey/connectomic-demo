@@ -57,7 +57,7 @@ This workflow downloads the quality-checked ABIDE subset, builds correlation-bas
 
 ### Site-aware ablation
 
-- View the exported report in `outputs/ablation_study.html`.
+- View the exported report in `docs/ablation_study.html`.
 - Run the notebook with:
 
 ```bash
@@ -74,12 +74,12 @@ uv run python scripts/export_notebook.py
 
 ### Pooled classification demo
 
-**Cohort:** 569 subjects (403 ASD, 166 control) from 17 sites.
+**Cohort:** 569 subjects (403 ASD, 166 control) from 17 sites. Because **403/569 (70.8%)** are ASD, **ROC-AUC is the informative headline metric** — pooled accuracy (`71.9%`) is only `+1.1` percentage points above a trivial majority-class classifier.
 
-| Metric | Score |
-|---|---:|
-| Accuracy | 71.9% |
-| ROC-AUC | 0.772 |
+| Metric | Score | Reference |
+|---|---:|---|
+| **ROC-AUC** | **0.772** | `0.500` chance |
+| Accuracy | 71.9% | `70.8%` majority-class baseline (`403/569` ASD) |
 
 This is a stratified pooled split, not a held-out-site estimate.
 
@@ -89,14 +89,15 @@ This is a stratified pooled split, not a held-out-site estimate.
 
 **Cohort:** 871 subjects (403 ASD, 468 control) from 20 sites.
 
-| LOSO metric | Mean ± SD |
-|---|---:|
-| Accuracy | 0.631 ± 0.073 |
-| ROC-AUC | 0.683 ± 0.074 |
+| Evaluation | Sites | Mean accuracy (± SD) | Mean ROC-AUC (± SD) |
+|---|---:|---:|---:|
+| Leave-one-site-out (LOSO), all sites | 20 | 0.631 ± 0.073 | 0.683 ± 0.074 |
+| LOSO, matched sites only | 8 | 0.624 | — |
+| Within-site CV, matched sites only | 8 | 0.518 | — |
 
-Each LOSO fold trains on 19 sites and tests on the remaining site. Performance varies substantially by site, which is the central result of the ablation.
+Each LOSO fold trains on 19 sites (~700–830 subjects) and tests on the remaining site, whereas within-site CV trains on only ~33–138 subjects per site. **LOSO beats within-site largely due to training-set size confounding (~5–20× more training data)**, not because cross-site transfer is easier. Performance varies substantially by site, which is the central result of the ablation.
 
-![Within-site and cross-site evaluation summary](docs/assets/within_vs_cross_site.png)
+![Within-site and cross-site evaluation summary across the 8 matched ABIDE sites](docs/assets/within_vs_cross_site.png)
 
 ## Dataset and Features
 
